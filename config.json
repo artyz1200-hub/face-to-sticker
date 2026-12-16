@@ -1,0 +1,34 @@
+{
+  "camera_index": 0,
+  "model_path": "face_landmarker.task",
+  "model_url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+
+  "calibration_seconds": 2.0,
+  "ema_alpha": 0.35,
+  "hold_ms": 300,
+  "neutral_text": "make a face",
+
+  "_help": "Each emotion: score = sum(weight * value). It fires when score >= threshold, every 'min' value is reached, every 'max' value is not exceeded, and (if 'min_any' is set) at least one of those values is reached. Values are blendshapes measured relative to your calibrated neutral face. A name without Left/Right (e.g. mouthSmile) means the average of mouthSmileLeft and mouthSmileRight. If several emotions fire, the one with the highest score/threshold wins.",
+
+  "emotions": {
+    "grin": {
+      "sticker": "stickers/3.webp",
+      "weights":   { "mouthSmile": 1.0, "mouthUpperUp": 0.8, "jawOpen": 0.5 },
+      "threshold": 0.55,
+      "min":       { "mouthSmile": 0.30 },
+      "min_any":   { "mouthUpperUp": 0.15, "jawOpen": 0.12 }
+    },
+    "smile": {
+      "sticker": "stickers/1.webp",
+      "weights":   { "mouthSmile": 1.0 },
+      "threshold": 0.25,
+      "max":       { "mouthUpperUp": 0.15, "jawOpen": 0.12 }
+    },
+    "sad": {
+      "sticker": "stickers/2.webp",
+      "weights":   { "mouthFrown": 1.0, "mouthShrugLower": 0.6, "browInnerUp": 0.5, "mouthPress": 0.3 },
+      "threshold": 0.22,
+      "max":       { "mouthSmile": 0.12 }
+    }
+  }
+}
