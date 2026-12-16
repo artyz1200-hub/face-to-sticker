@@ -1,0 +1,47 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate config.json and stickers
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+
+          cfg = json.loads(Path("config.json").read_text(encoding="utf-8"))
+          errors = []
+          for key in ["camera_index", "calibration_seconds", "ema_alpha", "hold_ms", "emotions"]:
+              if key not in cfg:
+                  errors.append(f"missing key: {key}")
+          for name, e in cfg.get("emotions", {}).items():
+              if not os.path.isfile(e.get("sticker", "")):
+                  errors.append(f"{name}: sticker not found: {e.get('sticker')}")
+              if not e.get("weights"):
+                  errors.append(f"{name}: no weights")
+              if not isinstance(e.get("threshold"), (int, float)) or e["threshold"] <= 0:
+                  errors.append(f"{name}: threshold must be a positive number")
+          for path in Path("examples").glob("*.json"):
+              json.loads(path.read_text(encoding="utf-8"))
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"OK: {len(cfg['emotions'])} emotions, all stickers found")
+          PY
+
+      - name: Lint
+        run: |
+          pip install ruff
+          ruff check --select E9,F .
