@@ -1,5 +1,12 @@
 # 🙂 Face → Sticker
 
+[![check](https://github.com/artyz1200-hub/face-to-sticker/actions/workflows/check.yml/badge.svg)](https://github.com/artyz1200-hub/face-to-sticker/actions/workflows/check.yml)
+![Python 3.11](https://img.shields.io/badge/python-3.11-blue?logo=python&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-FaceLandmarker-0097A7?logo=google&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5-5C3EE8?logo=opencv&logoColor=white)
+![CPU only](https://img.shields.io/badge/GPU-not%20needed-success)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+
 **Make a face at your webcam, get a matching sticker.**
 A small, hackable Python project for learning about real-time face tracking. It uses MediaPipe's FaceLandmarker and its 52 *blendshapes*, with no training and no GPU.
 
@@ -66,6 +73,8 @@ flowchart LR
 4. **Rules.** Each emotion is a tiny weighted formula plus some conditions (below).
 5. **Stability.** A new emotion must win for `hold_ms` (about 300 ms) before the sticker changes, so it doesn't flicker.
 
+📖 Want the details? Read **[docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md)**.
+
 ### The rules (from `config.json`)
 
 ```json
@@ -112,6 +121,8 @@ Each emotion shows its score against its threshold, followed by each condition: 
 ```
 
 3. Run it, press `D`, make the face, and adjust the numbers until the bars turn green.
+
+🎁 Ready-made presets (surprised, wink, angry, kiss, tongue) are in **[examples/](examples/)**.
 
 Ideas to try (blendshape hints):
 
@@ -162,6 +173,10 @@ docs/            README images
 - Support **two faces** (`num_faces=2`) with a sticker for each.
 - Make the sticker **follow your head** by overlaying it on the face box instead of the side panel.
 - Replace hand-written rules with a tiny classifier (e.g. scikit-learn) trained on your own recorded blendshapes.
+
+## 🤝 Contributing
+
+New stickers, better thresholds and ideas are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
 
 ## 📜 License
 
