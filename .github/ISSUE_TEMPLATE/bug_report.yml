@@ -1,0 +1,36 @@
+name: 🐛 Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run main.py
+        2. Make a grin
+        3. Sticker stays on "smile"
+  - type: textarea
+    id: debug
+    attributes:
+      label: Debug values (press D)
+      description: For detection problems, copy the numbers of the orange bars.
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: Windows 11, Python 3.11.7, built-in laptop webcam
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Terminal output
+      render: text

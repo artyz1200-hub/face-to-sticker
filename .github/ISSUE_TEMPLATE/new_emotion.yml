@@ -1,0 +1,28 @@
+name: 😮 New emotion / sticker idea
+description: Suggest a new face to detect
+labels: [enhancement, new-emotion]
+body:
+  - type: input
+    id: emotion
+    attributes:
+      label: Emotion
+      placeholder: surprised
+    validations:
+      required: true
+  - type: textarea
+    id: face
+    attributes:
+      label: What does the face look like?
+      placeholder: Mouth open, eyebrows up, eyes wide
+    validations:
+      required: true
+  - type: textarea
+    id: blendshapes
+    attributes:
+      label: Blendshapes that could detect it (optional)
+      placeholder: jawOpen, browOuterUp, eyeWide
+  - type: textarea
+    id: sticker
+    attributes:
+      label: Sticker image (optional)
+      description: Attach or link one. Please make sure its license allows reuse.
