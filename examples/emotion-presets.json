@@ -1,0 +1,38 @@
+{
+  "surprised": {
+    "sticker": "stickers/surprised.png",
+    "weights":   { "jawOpen": 1.0, "browOuterUp": 0.7, "eyeWide": 0.5 },
+    "threshold": 0.45,
+    "min":       { "jawOpen": 0.20 },
+    "max":       { "mouthSmile": 0.15 }
+  },
+  "wink_left": {
+    "sticker": "stickers/wink.png",
+    "weights":   { "eyeBlinkLeft": 1.0 },
+    "threshold": 0.45,
+    "max":       { "eyeBlinkRight": 0.20 }
+  },
+  "wink_right": {
+    "sticker": "stickers/wink.png",
+    "weights":   { "eyeBlinkRight": 1.0 },
+    "threshold": 0.45,
+    "max":       { "eyeBlinkLeft": 0.20 }
+  },
+  "angry": {
+    "sticker": "stickers/angry.png",
+    "weights":   { "browDown": 1.0, "noseSneer": 0.7, "mouthPress": 0.3 },
+    "threshold": 0.40,
+    "max":       { "mouthSmile": 0.15 }
+  },
+  "kiss": {
+    "sticker": "stickers/kiss.png",
+    "weights":   { "mouthPucker": 1.0, "mouthFunnel": 0.4 },
+    "threshold": 0.40,
+    "max":       { "jawOpen": 0.25 }
+  },
+  "tongue": {
+    "sticker": "stickers/tongue.png",
+    "weights":   { "tongueOut": 1.0 },
+    "threshold": 0.10
+  }
+}
